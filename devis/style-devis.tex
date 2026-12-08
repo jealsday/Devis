@@ -1,0 +1,168 @@
+% =====================================================================
+%  style-devis.tex — mise en page et calculs automatiques des devis
+%  (normalement, rien à modifier ici)
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=1.5cm,bottom=2.6cm,left=1.8cm,right=1.8cm,footskip=1.3cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,array,longtable,xfp,enumitem,fancyhdr,lastpage}
+\usepackage{siunitx}
+\usepackage{fmtcount}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Couleurs ----------
+\definecolor{primaire}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{2E86AB}
+\definecolor{fondclair}{HTML}{EEF3F8}
+\definecolor{trait}{HTML}{C9D3DE}
+\definecolor{gristexte}{HTML}{5A6472}
+
+\sisetup{mode=text, group-separator={\,}, group-minimum-digits=4, output-decimal-marker={,}}
+\fmtcountsetoptions{french={dash or space=traditional}}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\small}
+\setlist{nosep, leftmargin=*, label={\color{accent}\textbullet}}
+
+% ---------- Pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{trait}\hrule width\headwidth height\footrulewidth}\vskip 3pt}
+\fancyfoot[L]{\scriptsize\color{gristexte}\textbf{\entrepriseNom} -- RCCM : \entrepriseRCCM{} -- N° contribuable : \entrepriseNIU\\
+  \entrepriseAdresse{} -- Tél. : \entrepriseTel{} -- \entrepriseEmail}
+\fancyfoot[R]{\scriptsize\color{gristexte}\devisNumero\\ Page \thepage/\pageref*{LastPage}}
+
+% ---------- Colonnes ----------
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------- Éléments de mise en page ----------
+\newcommand{\logodevis}{%
+  \IfFileExists{logo.png}{\includegraphics[width=1.6cm]{logo.png}}{%
+    \colorbox{primaire}{\parbox[c][1.4cm][c]{1.4cm}{\centering\color{white}\bfseries\footnotesize LOGO}}}}
+
+\newcommand{\titrebloc}[1]{%
+  {\color{accent}\bfseries\footnotesize\MakeUppercase{#1}}\par\vspace{1pt}
+  {\color{trait}\rule{\linewidth}{0.8pt}}\par\vspace{3pt}}
+
+\newcommand{\blocConditions}{\par\vspace{4mm}\titrebloc{Conditions}}
+
+\newcommand{\titresection}[1]{%
+  \par\vspace{3mm}{\color{primaire}\bfseries\large #1}\par\vspace{0.5mm}
+  {\color{accent}\rule{1.2cm}{1.5pt}}\par\vspace{1.5mm}}
+
+\newcommand{\entetedevis}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+    \begin{tabular}{@{}m{1.7cm}@{\hspace{3mm}}m{8cm}@{}}
+      \logodevis &
+      {\Large\bfseries\color{primaire}\entrepriseNom}\par\vspace{1pt}
+      {\footnotesize\color{accent}\entrepriseActivite}\par\vspace{3pt}
+      {\footnotesize\color{gristexte}\entrepriseAdresse\par Tél. : \entrepriseTel{} -- \entrepriseEmail}
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\raggedleft
+    {\fontsize{30}{32}\selectfont\bfseries\color{primaire}DEVIS}\par\vspace{2mm}
+    \small
+    \begin{tabular}{@{}r@{\hspace{3mm}}l@{}}
+      {\color{gristexte}N°}       & \textbf{\devisNumero} \\
+      {\color{gristexte}Date}     & \devisDate \\
+      {\color{gristexte}Validité} & \devisValidite \\
+    \end{tabular}
+  \end{minipage}\par\vspace{5mm}}
+
+\newcommand{\blocparties}{%
+  \begin{minipage}[t]{0.46\linewidth}
+    \titrebloc{Affaire suivie par}
+    \small\textbf{\entrepriseSignataire}\\
+    \entrepriseFonction\\
+    \entrepriseTel{} -- \entrepriseEmail
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}
+    \titrebloc{Destinataire}
+    \small\textbf{\clientNom}\\
+    \clientContact\\
+    \clientAdresse{} -- Tél. : \clientTel
+  \end{minipage}\par}
+
+\newcommand{\objetdevis}[1]{%
+  \par\vspace{4mm}\arrayrulecolor{accent}%
+  \begin{tabular}{!{\color{accent}\vrule width 3pt}>{\columncolor{fondclair}}p{\dimexpr\linewidth-3pt-2\tabcolsep}@{}}
+    \rule{0pt}{14pt}\small\textbf{\color{primaire}Objet :} #1\rule[-7pt]{0pt}{0pt}
+  \end{tabular}\par\vspace{2mm}}
+
+% ---------- Tableau de chiffrage avec calcul automatique ----------
+\newcommand{\devisHT}{0}
+\newcounter{numligne}
+\newcommand{\enteteColonne}[1]{\leavevmode\color{white}\bfseries #1}
+
+\newenvironment{tableaudevis}{%
+  \gdef\devisHT{0}\setcounter{numligne}{0}%
+  \par{\raggedleft\footnotesize\itshape\color{gristexte}Montants exprimés en \deviseLettres{} (\devise)\par}\vspace{1mm}
+  \small\renewcommand{\arraystretch}{1.22}\arrayrulecolor{trait}%
+  \begin{longtable}{C{0.55cm}L{6.95cm}C{1.45cm}C{0.95cm}R{2.35cm}R{2.6cm}}
+    \rowcolor{primaire}
+    \enteteColonne{N°} & \enteteColonne{Désignation} & \enteteColonne{Unité} &
+    \enteteColonne{Qté} & \enteteColonne{P.U.} & \enteteColonne{Total} \\
+    \endhead
+    \multicolumn{6}{r}{\footnotesize\itshape\color{gristexte}Suite page suivante\ldots}\\
+    \endfoot
+    \endlastfoot
+}{\end{longtable}}
+
+% \rubrique{Titre de rubrique}
+\newcommand{\rubrique}[1]{%
+  \rowcolor{fondclair}\multicolumn{6}{l}{\bfseries\color{primaire}#1}\\* \hline}
+
+% \ligne{Désignation}{Détail (peut être vide)}{Unité}{Quantité}{Prix unitaire}
+\newcommand{\ligne}[5]{%
+  \stepcounter{numligne}%
+  \xdef\devisHT{\fpeval{\devisHT + (#4)*(#5)}}%
+  \thenumligne &
+  \textbf{#1}\if\relax\detokenize{#2}\relax\else\newline{\footnotesize\color{gristexte}#2}\fi &
+  #3 & \num{\fpeval{#4}} & \num{#5} & \num{\fpeval{(#4)*(#5)}} \\ \hline}
+
+% ---------- Total ----------
+\newcommand{\blocTotaux}{%
+  \par\nopagebreak
+  {\hfill\small\renewcommand{\arraystretch}{1.45}%
+  \begin{tabular}{L{5.6cm}R{3.1cm}}
+    \rowcolor{primaire}
+    \enteteColonne{MONTANT TOTAL} & \enteteColonne{\num{\devisHT}~\devise} \\
+  \end{tabular}\par}
+  \vspace{3mm}
+  {\small Arrêté le présent devis à la somme de : \textbf{\NUMBERstringnum{\devisHT}
+  (\num{\devisHT}) \MakeUppercase{\deviseLettres}}.\par}}
+% ---------- Tableau à deux colonnes (caractéristiques, SLA...) ----------
+\newenvironment{tableaudeux}[1][5cm]{%
+  \small\renewcommand{\arraystretch}{1.35}\arrayrulecolor{trait}%
+  \rowcolors{1}{white}{fondclair}%
+  \begin{longtable}{>{\leavevmode\bfseries\color{primaire}}L{#1}L{\dimexpr\linewidth-#1-4\tabcolsep}}
+  \hline}{\hline\end{longtable}}
+
+% ---------- Signatures ----------
+\newcommand{\blocSignatures}{%
+  \par\vspace{5mm}
+  \noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.46\linewidth}
+    \titrebloc{Pour \entrepriseNom}
+    \small\entrepriseSignataire\\ \entrepriseFonction\par\vspace{1.2cm}
+    {\footnotesize\color{gristexte}Signature et cachet}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}
+    \titrebloc{Bon pour accord -- Le client}
+    \small Date : \dotfill\par\vspace{5pt}
+    Nom et qualité : \dotfill\par\vspace{0.8cm}
+    {\footnotesize\color{gristexte}Signature et cachet, précédés de la mention manuscrite «~Bon pour accord~»}
+  \end{minipage}
+  \end{minipage}}

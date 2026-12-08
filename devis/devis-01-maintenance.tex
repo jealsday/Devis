@@ -1,0 +1,42 @@
+% =====================================================================
+%  DEVIS N°1 — Intervention ponctuelle de maintenance du parc informatique
+%  Compilation : pdflatex devis-01-maintenance.tex (2 fois)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\input{parametres}
+\input{style-devis}
+
+\newcommand{\devisNumero}{DEV-2026-12-001}
+\newcommand{\devisDate}{08/12/2026}
+\newcommand{\devisValidite}{30 jours (07/01/2027)}
+\newcommand{\nbPostes}{10}   % nombre d'ordinateurs concernés par l'intervention
+
+\begin{document}
+
+\entetedevis
+\blocparties
+\objetdevis{Intervention ponctuelle de maintenance du parc informatique (\nbPostes{} postes) : nettoyage, maintenance préventive et corrective, sécurité, optimisation et mises à jour.}
+
+\begin{tableaudevis}
+\rubrique{A. Nettoyage et maintenance préventive}
+\ligne{Nettoyage complet, optimisation et mises à jour}{Dépoussiérage, contrôle matériel, nettoyage logiciel, optimisation des performances, mises à jour Windows, Office et pilotes}{Poste}{\nbPostes}{7500}
+\rubrique{B. Maintenance corrective}
+\ligne{Réinstallation de Windows et des pilotes}{Formatage et installation propre de Windows 10/11}{Poste}{\nbPostes}{10000}
+\ligne{Installation et activation de Microsoft Office}{Licences fournies par l'établissement}{Poste}{\nbPostes}{5000}
+\ligne{Diagnostic et dépannage}{Pannes matérielles et logicielles (pièces détachées non incluses)}{Poste}{\nbPostes}{10000}
+\rubrique{C. Sécurité et protection}
+\ligne{Licence antivirus professionnel -- 1 an}{Type ESET, Kaspersky ou Bitdefender, installé et configuré}{Licence}{\nbPostes}{12000}
+\end{tableaudevis}
+
+\blocTotaux
+
+\blocConditions
+\begin{itemize}
+  \item \textbf{Réalisation :} intervention sur site en une seule fois, à une date convenue avec l'établissement (de préférence hors heures de cours).
+  \item \textbf{Paiement :} 50\,\% à la commande, 50\,\% à la fin de l'intervention.
+  \item \textbf{Non compris :} pièces détachées (sur devis séparé) et licences Windows et Office.
+\end{itemize}
+
+\blocSignatures
+
+\end{document}

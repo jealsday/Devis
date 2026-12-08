@@ -1,0 +1,40 @@
+% =====================================================================
+%  DEVIS N°3 — Équipement de la salle informatique : 10 ordinateurs PORTABLES
+%  Compilation : pdflatex devis-03-ordinateurs-portables.tex (2 fois)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\input{parametres}
+\input{style-devis}
+
+\newcommand{\devisNumero}{DEV-2026-12-003}
+\newcommand{\devisDate}{08/12/2026}
+\newcommand{\devisValidite}{30 jours (07/01/2027)}
+\newcommand{\nbPostes}{10}
+
+\begin{document}
+
+\entetedevis
+\blocparties
+\objetdevis{Fourniture, installation et mise en service de \nbPostes{} ordinateurs portables pour la salle informatique.}
+
+\begin{tableaudevis}
+\rubrique{A. Matériel informatique (installation incluse)}
+\ligne{Ordinateur portable professionnel 15,6''}{Type HP ProBook, Dell Latitude ou Lenovo ThinkPad. Intel Core i5 (13\textsuperscript{e} gén. ou plus), 16 Go RAM, SSD NVMe 512 Go, écran Full HD, Wi-Fi 6, Windows 11 Pro, chargeur. Installation et configuration incluses}{Unité}{\nbPostes}{500000}
+\ligne{Souris optique USB}{Plus confortable que le pavé tactile pour les élèves}{Unité}{\nbPostes}{5000}
+\ligne{Casque audio avec micro}{Pour les activités multimédia et les langues}{Unité}{\nbPostes}{8000}
+\rubrique{B. Logiciels et sécurité}
+\ligne{Licence antivirus professionnel -- 1 an}{Type ESET, Kaspersky ou Bitdefender, installé et configuré}{Licence}{\nbPostes}{12000}
+\end{tableaudevis}
+
+\blocTotaux
+
+\blocConditions
+\begin{itemize}
+  \item \textbf{Délai de livraison :} 2 à 3 semaines après réception du bon de commande et de l'acompte.
+  \item \textbf{Paiement :} 60\,\% à la commande, 40\,\% à la réception (signature du procès-verbal de livraison).
+  \item \textbf{Garantie :} 1 an constructeur, pièces et main-d'\oe uvre ; 6 mois sur les batteries.
+\end{itemize}
+
+\blocSignatures
+
+\end{document}
